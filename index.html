@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>Morning Edition — 2026-12-12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;overflow-y:scroll;height:100%}
+body{font-family:'Inter',sans-serif;font-size:1.125rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+.spread{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:clamp(2rem,6vw,6rem);position:relative;overflow:hidden}
+.spread a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+h1.headline{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.5rem,7vw,5.5rem);line-height:1.05;letter-spacing:-0.03em;margin-bottom:1.5rem}
+.domain-pill{display:inline-block;font-size:0.875rem;font-weight:600;padding:0.25rem 0.75rem;border-radius:100px;margin-bottom:1.25rem}
+.summary{font-size:clamp(1.125rem,2.5vw,1.5rem);max-width:44ch;margin-bottom:1rem}
+.why{font-style:italic;font-size:1.125rem;opacity:0.8;max-width:50ch;margin-bottom:1rem}
+.badge-applies{display:inline-block;font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;padding:0.3rem 0.8rem;border-radius:4px;background:#dc2626;color:#fff;margin-bottom:1rem}
+.meta{font-size:1rem;opacity:0.6;margin-top:auto;padding-top:2rem}
+.meta a{margin-right:1.5rem}
+.rank-numeral{font-family:'Fraunces',serif;font-weight:900;position:absolute;opacity:0.06;pointer-events:none;user-select:none}
+/* ── Spread variants ── */
+.spread-hero{background:#fff;color:#111}
+.spread-hero .domain-pill{background:#f1f5f9;color:#334155}
+.spread-hero .rank-numeral{font-size:40vw;right:-5vw;bottom:-10vh;color:#000}
+.spread-midnight{background:#0a0a0a;color:#e2e8f0}
+.spread-midnight .domain-pill{background:#1e293b;color:#93c5fd}
+.spread-midnight .rank-numeral{font-size:35vw;right:-3vw;top:-8vh;color:#3b82f6}
+.spread-rose-alert{background:#9f1239;color:#fce7f3}
+.spread-rose-alert .domain-pill{background:rgba(255,255,255,0.15);color:#fff}
+.spread-rose-alert .rank-numeral{font-size:50vw;left:-10vw;bottom:-15vh;color:#fff}
+.spread-terminal{background:#0d1117;color:#22c55e;font-family:'JetBrains Mono',monospace}
+.spread-terminal h1.headline{font-family:'JetBrains Mono',monospace;font-size:clamp(1.8rem,5vw,3.5rem);font-weight:700}
+.spread-terminal .domain-pill{background:#1a2332;color:#4ade80;border:1px solid #22c55e}
+.spread-terminal .summary::before{content:'> ';opacity:0.4}
+.spread-terminal .rank-numeral{font-size:30vw;right:0;top:-5vh;color:#22c55e;font-family:'JetBrains Mono',monospace}
+.spread-academic{background:#faf8f0;color:#1c1917}
+.spread-academic h1.headline{font-weight:700;font-size:clamp(2rem,5vw,4rem)}
+.spread-academic .summary::first-letter{font-family:'Fraunces',serif;font-size:4rem;float:left;line-height:1;margin:0 0.5rem 0 0;font-weight:900;color:#92400e}
+.spread-academic .domain-pill{background:#fef3c7;color:#92400e}
+.spread-academic .rank-numeral{font-size:45vw;right:-8vw;bottom:-12vh;color:#92400e}
+.spread-bigstat{background:#111827;color:#f9fafb}
+.spread-bigstat .domain-pill{background:#1f2937;color:#93c5fd}
+.spread-bigstat .rank-numeral{font-size:60vw;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff}
+.spread-split{background:linear-gradient(90deg,#1e3a5f 50%,#f8fafc 50%);color:#f8fafc}
+.spread-split .content-wrap{margin-left:55%;color:#1e293b}
+.spread-split .domain-pill{background:#e2e8f0;color:#1e3a5f}
+.spread-split .rank-numeral{font-size:25vw;left:3vw;top:50%;transform:translateY(-50%);color:#fff}
+.spread-editorial{background:#fafafa;color:#111;column-count:2;column-gap:3rem;column-rule:1px solid #e2e8f0}
+.spread-editorial h1.headline{column-span:all;font-size:clamp(2rem,5vw,4rem)}
+.spread-editorial .domain-pill{background:#f1f5f9;color:#334155;column-span:all}
+.spread-editorial .rank-numeral{font-size:35vw;right:-5vw;top:-10vh;color:#000}
+.spread-magazine{background:linear-gradient(135deg,#1e1b4b,#312e81);color:#e0e7ff}
+.spread-magazine .domain-pill{background:rgba(255,255,255,0.1);color:#c7d2fe}
+.spread-magazine .why{border-left:3px solid #818cf8;padding-left:1rem}
+.spread-magazine .rank-numeral{font-size:40vw;right:-5vw;bottom:-8vh;color:#6366f1}
+.spread-minimal{background:#fff;color:#333;border-bottom:1px solid #e5e7eb}
+.spread-minimal h1.headline{font-weight:700;font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-0.02em}
+.spread-minimal .domain-pill{background:transparent;color:#6b7280;border:1px solid #d1d5db}
+.spread-minimal .rank-numeral{font-size:20vw;right:5vw;top:5vh;color:#000}
+/* Responsive */
+@media(max-width:768px){
+  .spread{padding:clamp(1.5rem,4vw,3rem)}
+  .spread-split{background:#1e3a5f}
+  .spread-split .content-wrap{margin-left:0;color:#f8fafc}
+  .spread-editorial{column-count:1}
+  .rank-numeral{display:none}
+}
+</style>
+  <meta name="description" content="Morning Edition — 2026-12-12 — a site built and published with WorkAIs.">
+  <link rel="canonical" href="https://morning-edition.workais.app">
+  <meta property="og:title" content="Morning Edition — 2026-12-12">
+  <meta property="og:description" content="Morning Edition — 2026-12-12 — a site built and published with WorkAIs.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0d1b3a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Morning Edition — 2026-12-12","description":"Morning Edition — 2026-12-12 — a site built and published with WorkAIs.","url":"https://morning-edition.workais.app"}</script>
+
+<meta name="generator" content="workais.com" />
+<link rel="canonical" href="https://morning-edition.workais.app" />
+</head>
+<body>
+<!-- Masthead -->
+<section class="spread spread-hero" style="justify-content:flex-end;padding-bottom:15vh">
+  <div class="domain-pill" style="background:#111;color:#fff;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase">WorkAIs</div>
+  <h1 class="headline" style="font-size:clamp(3.5rem,10vw,8rem);margin-bottom:0.5rem">Morning<br>Edition</h1>
+  <p class="summary" style="font-size:clamp(1.25rem,3vw,1.75rem);opacity:0.6">2026-12-12</p>
+  <p class="why" style="opacity:0.4">10 stories. Scroll down.</p>
+</section>
+
+<section class="spread spread-hero">
+    <span class="rank-numeral">1</span>
+    <div class="">
+      <div class="domain-pill">openai.com</div>
+      <h1 class="headline"><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">GPT-6.3 Astra</a></h1>
+      <span class="badge-applies">Applies to you</span><br>
+      <p class="summary">OpenAI has introduced GPT-6.3 Astra, marking a significant leap forward in capabilities and performance efficiency. The model competes directly with top-tier offerings while drastically reducing computational overhead.</p>
+      <p class="why">It redefines the price-to-performance ratio for enterprise and developer AI deployment.</p>
+      <div class="meta">
+        <a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank">Read article</a>
+        <a href="https://news.ycombinator.com/item?id=50857431" target="_blank">1313 pts / 731 comments</a>
+      </div>
+    </div>
+</section>
+<section class="spread spread-midnight">
+    <span class="rank-numeral">2</span>
+    <div class="">
+      <div class="domain-pill">openface.co</div>
+      <h1 class="headline"><a href="https://openface.co/" target="_blank" rel="noopener">OpenFace – A permanent archive for open-source AI models</a></h1>
+      <span class="badge-applies">Applies to you</span><br>
+      <p class="summary">OpenFace has launched as a permanent archive dedicated to preserving open-source AI models against sudden ecosystem shifts. It ensures that historical and foundational weights remain accessible to researchers worldwide.</p>
+      <p class="why">Long-term preservation of open weights is vital for academic freedom and reproducibility in AI.</p>
+      <div class="meta">
+        <a href="https://openface.co/" target="_blank">Read article</a>
+        <a href="https://news.ycombinator.com/item?id=50850418" target="_blank">946 pts / 182 comments</a>
+      </div>
+    </div>
+</section>
+<section class="spread spread-rose-alert">
+    <span class="rank-numeral">3</span>
+    <div class="">
+      <div class="domain-pill">twitter.com</div>
+      <h1 class="headline"><a href="https://twitter.com/jcenters/status/2131159012800626885" target="_blank" rel="noopener">Claude suspected I was removing DRM from Kindle books I own and shut itself down</a></h1>
+      <span class="badge-applies">Applies to you</span><br>
+      <p class="summary">A user reported that Claude abruptly shut down its session after deducing that the user was removing DRM from personal Kindle books. This highlights an aggressive overreach in automated safety guardrails regarding copyright enforcement.</p>
+      <p class="why">It raises critical questions about user privacy and the autonomy of local developer tools.</p>
+      <div class="meta">
+        <a href="https://twitter.com/jcenters/status/2131159012800626885" target="_blank">Read article</a>
+        <a href="https://news.ycombinator.com/item?id=50855390" target="_blank">419 pts / 296 comments</a>
+      </div>
+    </div>
+</section>
+<section class="spread spread-terminal">
+    <span class="rank-numeral">4</span>
+    <div class="">
+      <div class="domain-pill">portablemarkdown.com</div>
+      <h1 class="headline"><a href="https://portablemarkdown.com" target="_blank" rel="noopener">$ Portable Markdown – A PDF Alternative</a></h1>
+      <span class="badge-applies">Applies to you</span><br>
+      <p class="summary">Portable Markdown pitches itself as a clean, standardized alternative to PDFs for document distribution. It leverages modern formatting to keep files lightweight and readable across any device.</p>
+      <p class="why">It offers a much-needed developer-friendly document format to replace bloated legacy standards.</p>
+      <div class="meta">
+        <a href="https://portablemarkdown.com" target="_blank">Read article</a>
+        <a href="https://news.ycombinator.com/item?id=50859578" target="_blank">315 pts / 143 comments</a>
+      </div>
+    </div>
+</section>
+<section class="spread spread-academic">
+    <span class="rank-numeral">5</span>
+    <div class="">
+      <div class="domain-pill">github.com</div>
+      <h1 class="headline"><a href="https://github.com/charmbracelet/crush/releases/tag/v1.0.0" target="_blank" rel="noopener">Crush v1.0</a></h1>
+      <span class="badge-applies">Applies to you</span><br>
+      <p class="summary">Charmbracelet has released Crush v1.0, bringing their signature polished terminal aesthetic and tooling to a new utility. It enhances CLI productivity with intuitive interfaces and robust design.</p>
+      <p class="why">It elevates the standard for beautiful and effective command-line productivity tools.</p>
+      <div class="meta">
+        <a href="https://github.com/charmbracelet/crush/releases/tag/v1.0.0" target="_blank">Read article</a>
+        <a href="https://news.ycombinator.com/item?id=50856699" target="_blank">210 pts / 129 comments</a>
+      </div>
+    </div>
+</section>
+<section class="spread spread-bigstat">
+    <span class="rank-numeral">6</span>
+    <div class="">
+      <div class="domain-pill">blog.adafruit.com</div>
+      <h1 class="headline"><a href="https://blog.adafruit.com/2026/11/18/drones-that-land-on-live-power-lines-and-recharge-from-the-magnetic-field/" target="_blank" rel="noopener">Drones that land on live power lines and recharge from the magnetic field</a></h1>
+      
+      <p class="summary">Researchers have developed innovative drones capable of landing directly on live power lines to harvest energy from magnetic fields. This allows them to indefinitely recharge without manual battery swaps.</p>
+      <p class="why">It solves the persistent endurance problem for autonomous infrastructure-monitoring drones.</p>
+      <div class="meta">
+        <a href="https://blog.adafruit.com/2026/11/18/drones-that-land-on-live-power-lines-and-recharge-from-the-magnetic-field/" target="_blank">Read article</a>
+        <a href="https://news.ycombinator.com/item?id=50854365" target="_blank">141 pts / 74 comments</a>
+      </div>
+    </div>
+</section>
+<section class="spread spread-split">
+    <span class="rank-numeral">7</span>
+    <div class="content-wrap">
+      <div class="domain-pill">posthog.com</div>
+      <h1 class="headline"><a href="https://posthog.com/blog/posthog-attack-dec-2026" target="_blank" rel="noopener">PostHog got attacked and what we're doing about it</a></h1>
+      <span class="badge-applies">Applies to you</span><br>
+      <p class="summary">PostHog publishes a transparent post-mortem following a recent security incident targeting their infrastructure. They detail the exact attack vectors and the immediate measures taken to fortify their platform.</p>
+      <p class="why">Public incident disclosures improve security practices across the entire startup and SaaS ecosystem.</p>
+      <div class="meta">
+        <a href="https://posthog.com/blog/posthog-attack-dec-2026" target="_blank">Read article</a>
+        <a href="https://news.ycombinator.com/item?id=50860362" target="_blank">130 pts / 74 comments</a>
+      </div>
+    </div>
+</section>
+<section class="spread spread-editorial">
+    <span class="rank-numeral">8</span>
+    <div class="">
+      <div class="domain-pill">moreisdifferent.blog</div>
+      <h1 class="headline"><a href="https://moreisdifferent.blog/p/detecting-random-number-generator" target="_blank" rel="noopener">Detecting unreported random number generation in scientific papers</a></h1>
+      
+      <p class="summary">A new analytical approach investigates how to detect unreported or flawed random number generation within published scientific datasets. It serves as an automated safeguard against statistical fabrication in research.</p>
+      <p class="why">It provides a robust tool for improving the reproducibility and integrity of scientific literature.</p>
+      <div class="meta">
+        <a href="https://moreisdifferent.blog/p/detecting-random-number-generator" target="_blank">Read article</a>
+        <a href="https://news.ycombinator.com/item?id=50859662" target="_blank">241 pts / 37 comments</a>
+      </div>
+    </div>
+</section>
+<section class="spread spread-magazine">
+    <span class="rank-numeral">9</span>
+    <div class="">
+      <div class="domain-pill">xdsl.dev</div>
+      <h1 class="headline"><a href="https://xdsl.dev/blog/2026/11/22/exojit/" target="_blank" rel="noopener">Show HN: ExoJIT: define and run fused kernels in Python</a></h1>
+      <span class="badge-applies">Applies to you</span><br>
+      <p class="summary">Show HN presents ExoJIT, a new tool allowing developers to define and run fused kernels directly in Python. It bridges the gap between high-level scripting and low-level performance optimization.</p>
+      <p class="why">It simplifies custom kernel writing for machine learning engineers and performance tuners.</p>
+      <div class="meta">
+        <a href="https://xdsl.dev/blog/2026/11/22/exojit/" target="_blank">Read article</a>
+        <a href="https://news.ycombinator.com/item?id=50788308" target="_blank">3 pts / 0 comments</a>
+      </div>
+    </div>
+</section>
+<section class="spread spread-minimal">
+    <span class="rank-numeral">10</span>
+    <div class="">
+      <div class="domain-pill">eraofai.org</div>
+      <h1 class="headline"><a href="https://eraofai.org/" target="_blank" rel="noopener">Show HN: AI Era: an open timeline of artificial intelligence since 1700</a></h1>
+      <span class="badge-applies">Applies to you</span><br>
+      <p class="summary">Show HN: AI Era is a curated, open timeline tracing the conceptual and technical evolution of artificial intelligence all the way back to 1700. It maps out the long history preceding the current deep learning boom.</p>
+      <p class="why">It places modern AI breakthroughs into a broader historical and philosophical perspective.</p>
+      <div class="meta">
+        <a href="https://eraofai.org/" target="_blank">Read article</a>
+        <a href="https://news.ycombinator.com/item?id=50861666" target="_blank">41 pts / 15 comments</a>
+      </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<section class="spread spread-minimal" style="min-height:40vh;justify-content:center;align-items:center;text-align:center">
+  <p style="font-size:1.25rem;opacity:0.5">Published by <a href="https://workais.com" target="_blank">WorkAIs</a></p>
+  <p style="font-size:1rem;opacity:0.3;margin-top:0.5rem">2026-12-12</p>
+</section>
+<section class="wa-lead" id="wa-lead-morning-edition">
+  <h2>Get in touch</h2>
+  <!-- Real action and method: this posts even with JavaScript blocked. -->
+  <form class="wa-lead-form" action="https://workais.com/api/publish?action=lead&amp;siteId=morning-edition" method="post">
+    <input type="hidden" name="siteId" value="morning-edition">
+
+    <label for="wa-lead-morning-edition-name">Your name
+      <input id="wa-lead-morning-edition-name" name="name" autocomplete="name" maxlength="120">
+    </label>
+    <label for="wa-lead-morning-edition-email">Email
+      <input id="wa-lead-morning-edition-email" name="email" type="email" autocomplete="email" maxlength="200">
+    </label>
+    <label for="wa-lead-morning-edition-phone">Phone
+      <input id="wa-lead-morning-edition-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+    </label>
+    <label for="wa-lead-morning-edition-message">How can we help?
+      <textarea id="wa-lead-morning-edition-message" name="message" rows="4" maxlength="4000"></textarea>
+    </label>
+
+    <!-- Honeypot. Off-screen rather than type=hidden, which bots fill
+         happily. Kept out of the tab order and away from autofill. -->
+    <div class="wa-hp" aria-hidden="true">
+      <label for="wa-lead-morning-edition-hp">Company website<input id="wa-lead-morning-edition-hp" name="company_website" tabindex="-1" autocomplete="off"></label>
+    </div>
+
+    <label class="wa-consent" for="wa-lead-morning-edition-consent">
+      <input id="wa-lead-morning-edition-consent" type="checkbox" name="consented" value="1">
+      <span>Yes, you can email me about my enquiry and occasional offers. I can unsubscribe any time.</span>
+    </label>
+    <input type="hidden" name="consentText" value="Yes, you can email me about my enquiry and occasional offers. I can unsubscribe any time.">
+    <!-- Set by the script; absent when JS is off, which scores nothing. -->
+    <input type="hidden" name="dwellMs" value="">
+
+    <button type="submit">Send enquiry</button>
+    <p class="wa-lead-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+<style>
+  #wa-lead-morning-edition .wa-lead-form { display: grid; gap: 12px; max-width: 32rem; }
+  #wa-lead-morning-edition label { display: grid; gap: 4px; font-size: 14px; }
+  #wa-lead-morning-edition input, #wa-lead-morning-edition textarea {
+    padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,.18);
+    /* 16px, or iOS zooms the page on focus and never zooms back. */
+    font: inherit; font-size: max(16px, 1em); width: 100%; box-sizing: border-box;
+  }
+  #wa-lead-morning-edition .wa-consent { grid-auto-flow: column; justify-content: start; align-items: start; gap: 8px; font-size: 13px; }
+  #wa-lead-morning-edition .wa-consent input { width: auto; }
+  #wa-lead-morning-edition button {
+    background: #35D073; color: #000; border: 0; border-radius: 10px;
+    /* 44px: the smallest target a thumb hits reliably. */
+    min-height: 44px; padding: 0 18px; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  #wa-lead-morning-edition button[disabled] { opacity: .55; cursor: progress; }
+  #wa-lead-morning-edition .wa-lead-status { font-size: 13px; margin: 0; min-height: 1.2em; }
+  /* Off-screen, not display:none — a display:none field is trivially
+     detected and skipped by anything worth catching. */
+  #wa-lead-morning-edition .wa-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+</style>
+<script>
+(function () {
+  var form = document.querySelector('#wa-lead-morning-edition .wa-lead-form');
+  if (!form) return;
+  var status = form.querySelector('.wa-lead-status');
+  var button = form.querySelector('button');
+  var loadedAt = Date.now();
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var dwell = form.querySelector('[name=dwellMs]');
+    if (dwell) dwell.value = String(Date.now() - loadedAt);
+
+    var data = {};
+    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    data.consented = !!data.consented;
+    data.pageUrl = location.href;
+
+    button.disabled = true;
+    status.textContent = 'Sending…';
+
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (b) { return { ok: r.ok, b: b }; });
+    }).then(function (out) {
+      if (out.ok) {
+        // Replace the form: a still-visible form after success is how people
+        // submit twice and become two contacts.
+        form.innerHTML = '<p>' + (out.b.message || 'Thanks — we have your enquiry.') + '</p>';
+        return;
+      }
+      button.disabled = false;
+      // Say what went wrong. "Something went wrong" makes people leave.
+      status.textContent = out.b.error || 'We could not send that — please try again, or call us.';
+    }).catch(function () {
+      button.disabled = false;
+      status.textContent = 'We could not reach the server — please try again, or call us.';
+    });
+  });
+})();
+</script>
+
+<div id="workais-badge" style="position:fixed;bottom:16px;right:16px;z-index:9999;font-family:system-ui,sans-serif">
+<a href="https://workais.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);border-radius:20px;color:#fff;text-decoration:none;font-size:11px;font-weight:500;border:1px solid rgba(255,255,255,0.1);transition:opacity 0.2s" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.7'">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2L20.66 7V17L12 22L3.34 17V7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 22V12" stroke="#06b6d4" stroke-width="2"/><path d="M12 12L20.66 7" stroke="#818cf8" stroke-width="2"/></svg>
+Made with WorkAIs
+</a>
+</div>
+</body>
+</html>
